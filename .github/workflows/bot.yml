@@ -1,0 +1,57 @@
+name: QQQ paper bot (P long-only + TT)
+
+# Two sessions every weekday. GitHub's clock is UTC and New York switches between summer and winter time,
+# so each session is listed at two UTC times; the bot works out New York time itself and a second start on
+# the same day just exits ("already done"). GitHub can start a run some minutes late; the bot handles that.
+on:
+  schedule:
+    - cron: "20 13,14 * * 1-5"     # morning:   09:20 New York (13:20 UTC summer / 14:20 UTC winter)
+    - cron: "35 16,17 * * 1-5"     # afternoon: 12:35 New York (16:35 UTC summer / 17:35 UTC winter)
+  workflow_dispatch:
+    inputs:
+      session:
+        description: "status (connection test, no orders), morning or afternoon"
+        default: status
+
+permissions:
+  contents: write                  # lets the job save results/ back to the repo
+
+concurrency:
+  group: paper-bot                 # never two sessions at once (they share results/state.json)
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run the session
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            S="${{ github.event.inputs.session }}"
+          elif [ "${{ github.event.schedule }}" = "20 13,14 * * 1-5" ]; then
+            S=morning
+          else
+            S=afternoon
+          fi
+          python -W ignore bot.py "$S"
+      - name: Save results
+        if: always()
+        run: |
+          git config user.name "paper-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results || true
+          if git diff --cached --quiet; then echo "Nothing new."; else
+            git commit -m "Bot run $(date -u +%F_%H%M)"
+            git pull --rebase && git push
+          fi
