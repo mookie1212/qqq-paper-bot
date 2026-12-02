@@ -1,0 +1,20 @@
+{
+ "paused": {
+  "P": "",
+  "TT": ""
+ },
+ "pos": {
+  "P": {
+   "shares": 0
+  },
+  "TT": {
+   "shares": 0
+  }
+ },
+ "done": {
+  "afternoon": "2026-12-02"
+ },
+ "missed": [],
+ "pending_moc": null,
+ "rule_tt": null
+}
