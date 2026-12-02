@@ -24,8 +24,7 @@ def _load_env_file():
 
 def _headers():
     _load_env_file()
-    key = (os.environ.get("ALPACA_API_KEY") or "").strip().strip('"').strip("'")
-    sec = (os.environ.get("ALPACA_SECRET_KEY") or "").strip().strip('"').strip("'")
+    key, sec = os.environ.get("ALPACA_API_KEY"), os.environ.get("ALPACA_SECRET_KEY")
     if not key or not sec:
         raise SystemExit("ALPACA_API_KEY / ALPACA_SECRET_KEY are not set (.env locally, repo secrets on GitHub).")
     return {"APCA-API-KEY-ID": key, "APCA-API-SECRET-KEY": sec}
