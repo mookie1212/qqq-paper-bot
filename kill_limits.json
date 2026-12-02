@@ -1,0 +1,17 @@
+{
+ "note": "Worst training drawdown of closed trades, as a fraction of the position's value. Kill = 2x this.",
+ "P_long": {
+  "trades": 1174,
+  "worst_dd_frac": 0.05154,
+  "avg_ret": 0.00053,
+  "sd_ret": 0.005692
+ },
+ "TT": {
+  "trades": 205,
+  "worst_dd_frac": 0.05724,
+  "avg_ret": 0.002953,
+  "sd_ret": 0.012582
+ },
+ "kill_multiple": 2.0,
+ "data": "training 2015-01 to 2025-10 only"
+}
