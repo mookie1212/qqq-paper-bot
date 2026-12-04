@@ -155,7 +155,19 @@ def simulate(day_bars):
 
 
 # ------------------------------------------------------------------ live loop
+def allowed_runner():
+    """runner.txt says who may trade: 'github' (default) or 'pc'. Stops two runners doubling up."""
+    p = HERE / "runner.txt"
+    want = p.read_text(encoding="utf-8").strip().lower() if p.exists() else "github"
+    me = "github" if os.environ.get("GITHUB_ACTIONS") == "true" else "pc"
+    return want == me, want, me
+
+
 def live():
+    ok, want, me = allowed_runner()
+    if not ok:
+        log(f"runner.txt says '{want}', this is '{me}': not running.")
+        return
     start = now()
     close_t = start.normalize() + pd.Timedelta(hours=16)
     end = min(start + RUN_BUDGET, close_t)
