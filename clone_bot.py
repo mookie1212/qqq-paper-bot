@@ -87,10 +87,10 @@ def last_price():
 
 
 def pick_contract(right, px):
-    """Nearest-to-the-money QQQ option of the nearest expiry (0DTE on trading days)."""
+    """Nearest-to-the-money QQQ option of the next expiry after today (1DTE: what bots #1-#3 trade, 98%+ of fills)."""
     d = now().date()
     j = alpaca.get("/v2/options/contracts", underlying_symbols="QQQ", type=right.lower(),
-                   expiration_date_gte=str(d), expiration_date_lte=str(d + timedelta(days=7)),
+                   expiration_date_gte=str(d + timedelta(days=1)), expiration_date_lte=str(d + timedelta(days=7)),
                    strike_price_gte=str(round(px - 5)), strike_price_lte=str(round(px + 5)), limit=200) or {}
     cs_ = [c for c in (j.get("option_contracts") or []) if c.get("tradable")]
     if not cs_:
