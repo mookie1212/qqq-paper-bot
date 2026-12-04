@@ -183,7 +183,7 @@ def live():
     for p in option_positions():
         o, px = send(p["symbol"], abs(int(float(p["qty"]))), "sell" if float(p["qty"]) > 0 else "buy", "handover")
         log(f"Closed leftover {p['symbol']} at {px}")
-    log(f"Clone bot live (rule v2, IEX). Runs until {end:%H:%M} NY. Rule: first 30 min, |close - prev close| >= ${cs.MOVE_MIN}.")
+    log(f"Clone bot live (rule v3, IEX). Runs until {end:%H:%M} NY. Rule: close crosses IEX session VWAP, first {cs.TRADE_MAX_MINUTE} min.")
     open_at = start.normalize() + pd.Timedelta(hours=9, minutes=30)
     while now() < open_at - pd.Timedelta(seconds=5):
         time.sleep(min(30, max(1, (open_at - now()).total_seconds())))
