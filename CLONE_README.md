@@ -5,7 +5,7 @@ It is an **observation tool, not a tested strategy**. Research: `research/bot_re
 
 - **Rule (frozen, `clone_signals.py`):** on each closed 1-min QQQ bar from 09:33 to 10:00 New York time, if the bar's
   body is at least 0.5 x the average 1-min range of the last 14 bars and it closed in the top half (green) / bottom
-  half (red) of its range -> buy 2 nearest-the-money 0DTE **calls** (green) or **puts** (red). One trade at a time.
+  half (red) of its range -> buy 2 nearest-the-money 1DTE (next expiry, as the Discord bots do) **calls** (green) or **puts** (red). One trade at a time.
 - **Exit:** QQQ +$0.20 in our favour (target), 1 x ATR against (stop), 15 min (time), flat by 15:50.
 - It also logs every "broad" signal all day (same bar test, any time) without trading it, for matching.
 - Only touches QQQ **option** positions; the P/TT bot's QQQ shares in the same paper account are never touched.
