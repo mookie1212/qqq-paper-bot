@@ -3,6 +3,7 @@ name: QQQ paper bot (P long-only + TT)
 # Two sessions every weekday. GitHub's clock is UTC and New York switches between summer and winter time,
 # so each session is listed at two UTC times; the bot works out New York time itself and a second start on
 # the same day just exits ("already done"). GitHub can start a run some minutes late; the bot handles that.
+# (File re-saved 2026-12-04 so GitHub registers the schedule; no scheduled run had fired before that.)
 on:
   schedule:
     - cron: "20 13,14 * * 1-5"     # morning:   09:20 New York (13:20 UTC summer / 14:20 UTC winter)
