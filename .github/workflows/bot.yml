@@ -1,13 +1,8 @@
 name: QQQ paper bot (P long-only + TT)
 
-# Two sessions every weekday. GitHub's clock is UTC and New York switches between summer and winter time,
-# so each session is listed at two UTC times; the bot works out New York time itself and a second start on
-# the same day just exits ("already done"). GitHub can start a run some minutes late; the bot handles that.
-# (File re-saved 2026-12-04 so GitHub registers the schedule; no scheduled run had fired before that.)
+# Manual only (2026-12-05). The Oracle VM runs the real sessions via cron (paper_bot/vm/).
+# Don't start morning/afternoon here while the VM runs, or orders could double. Use "status" for a test.
 on:
-  schedule:
-    - cron: "20 13,14 * * 1-5"     # morning:   09:20 New York (13:20 UTC summer / 14:20 UTC winter)
-    - cron: "35 16,17 * * 1-5"     # afternoon: 12:35 New York (16:35 UTC summer / 17:35 UTC winter)
   workflow_dispatch:
     inputs:
       session:
@@ -38,13 +33,7 @@ jobs:
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            S="${{ github.event.inputs.session }}"
-          elif [ "${{ github.event.schedule }}" = "20 13,14 * * 1-5" ]; then
-            S=morning
-          else
-            S=afternoon
-          fi
+          S="${{ github.event.inputs.session }}"
           python -W ignore bot.py "$S"
       - name: Save results
         if: always()
