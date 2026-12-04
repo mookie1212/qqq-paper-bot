@@ -170,7 +170,8 @@ def live():
         return
     start = now()
     close_t = start.normalize() + pd.Timedelta(hours=16)
-    end = min(start + RUN_BUDGET, close_t)
+    on_github = os.environ.get("GITHUB_ACTIONS") == "true"
+    end = min(start + RUN_BUDGET, close_t) if on_github else close_t   # PC: no 6-hour job limit
     cal = alpaca.calendar(start.date())
     if not cal:
         log("Market closed today; nothing to do.")
