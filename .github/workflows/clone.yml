@@ -1,0 +1,52 @@
+name: Discord-clone bot (QQQ options, paper)
+
+# One long job polls every minute 09:30-16:00 New York. GitHub caps a job at 6 h, so a run stops after ~5h40m
+# and the next queued run (same concurrency group) takes over until 16:00. Two UTC times per slot cover
+# summer and winter time; runs started after 16:00 NY just exit.
+#   winter: 07:40 NY run covers 09:30-13:20, the queued run covers 13:20-16:00
+#   summer: 08:40 NY run covers 09:30-14:20, the queued run covers 14:20-16:00
+on:
+  schedule:
+    - cron: "40 12,13 * * 1-5"
+    - cron: "10 17,18 * * 1-5"     # backup in case a morning run was dropped
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "status (no orders) or live"
+        default: status
+
+permissions:
+  contents: write
+
+concurrency:
+  group: clone-bot                 # separate from the P/TT bot's group
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then M="${{ github.event.inputs.mode }}"; else M=live; fi
+          python -u -W ignore clone_bot.py "$M"
+      - name: Save results
+        if: always()
+        run: |
+          git config user.name "paper-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results_clone || true
+          if git diff --cached --quiet; then echo "Nothing new."; else
+            git commit -m "Clone run $(date -u +%F_%H%M)"
+            git pull --rebase -X theirs && git push
+          fi
