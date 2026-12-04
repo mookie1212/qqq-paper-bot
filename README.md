@@ -1,7 +1,8 @@
 # QQQ paper bot: strategy P (long side) + TT (Turnaround Tuesday) on Alpaca PAPER
 
-Sends real orders to an Alpaca **paper** account (fake money, real prices). Runs on GitHub Actions every weekday,
-so your laptop and phone can be off. `alpaca.py` refuses any non-paper endpoint.
+Sends real orders to an Alpaca **paper** account (fake money, real prices). Runs every weekday on a free Oracle
+Cloud VM (cron, see "Running on the Oracle VM" below), so your laptop and phone can be off. GitHub's own scheduled
+runs never fired, so GitHub Actions is now manual only (Run workflow). `alpaca.py` refuses any non-paper endpoint.
 
 - **P (long only):** checks every 30 min from 10:00 to 15:30 New York time. Buys 82 QQQ when price breaks above the
   noise band and the VWAP, sells when it falls back, and is always flat at the close.
@@ -33,6 +34,16 @@ so your laptop and phone can be off. `alpaca.py` refuses any non-paper endpoint.
 6. **Let it save results:** Settings -> Actions -> General -> Workflow permissions -> **Read and write** -> Save.
 7. **First run:** Actions tab -> "QQQ paper bot" -> Run workflow -> session `status`. A green run that prints the
    paper account = ready. From then on it runs by itself every weekday (morning ~09:20, afternoon ~12:35 New York).
+
+## Running on the Oracle VM (the real runner since 2026-12)
+On the VM (Ubuntu): `git clone https://github.com/mookie1212/qqq-paper-bot.git && bash qqq-paper-bot/vm/setup_vm.sh`.
+It installs Python, sets the box to New York time, makes `.env` (chmod 600, you fill it with `nano`), makes a
+GitHub **deploy key** (add it under Settings -> Deploy keys with write access; it works for this repo only and
+never expires) and adds two cron lines: `morning` 09:20 and `afternoon` 12:35, Mon-Fri.
+`vm/run_session.sh` pulls the repo, runs the session, then commits `results/` back to GitHub, so GitHub's
+`results/` (with `state.json`) is the one source of truth. Logs: `~/qqq-paper-bot/logs/`. Test:
+`bash ~/qqq-paper-bot/vm/run_session.sh status` (no orders; writes `results/vm_status.md`).
+Don't start `morning`/`afternoon` from the Actions tab while the VM runs, or orders could double.
 
 ## Files the bot writes (`results/`)
 `REPORT.md` (summary), `bot_trades.csv`, `orders.csv`, `rule_vs_bot.csv`, `state.json` (positions, pauses),
