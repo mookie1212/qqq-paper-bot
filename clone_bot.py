@@ -78,7 +78,7 @@ def save_to_github(msg):
 # ------------------------------------------------------------------ market data / options
 def today_bars(feed="iex"):
     d = now().normalize()
-    return alpaca.bars("QQQ", d + pd.Timedelta(hours=9, minutes=30), now(), feed).tz_convert(NY)
+    return alpaca.bars("QQQ", d + pd.Timedelta(hours=9, minutes=25), now(), feed).tz_convert(NY)
 
 
 def last_price():
@@ -182,7 +182,7 @@ def live():
     for p in option_positions():
         o, px = send(p["symbol"], abs(int(float(p["qty"]))), "sell" if float(p["qty"]) > 0 else "buy", "handover")
         log(f"Closed leftover {p['symbol']} at {px}")
-    log(f"Clone bot live. Runs until {end:%H:%M} NY. Rule: first 30 min, size>={cs.SIZE_MIN} ATR, extreme>={cs.EXTREME_MIN}.")
+    log(f"Clone bot live (rule v2, IEX). Runs until {end:%H:%M} NY. Rule: first 30 min, |close - prev close| >= ${cs.MOVE_MIN}.")
     open_at = start.normalize() + pd.Timedelta(hours=9, minutes=30)
     while now() < open_at - pd.Timedelta(seconds=5):
         time.sleep(min(30, max(1, (open_at - now()).total_seconds())))
@@ -305,7 +305,7 @@ def replay(d0, d1=None):
     allsig, alltr = [], []
     for d in days:
         s0 = pd.Timestamp(d, tz=NY)
-        b = alpaca.bars("QQQ", s0 + pd.Timedelta(hours=9, minutes=30), s0 + pd.Timedelta(hours=16), "sip").tz_convert(NY)
+        b = alpaca.bars("QQQ", s0 + pd.Timedelta(hours=9, minutes=25), s0 + pd.Timedelta(hours=16), "iex").tz_convert(NY)
         s, tr = simulate(b)
         s = s[s.broad].copy()
         s["date"] = d
