@@ -12,9 +12,12 @@
   }
  },
  "done": {
-  "afternoon": "2026-12-02"
+  "afternoon": "2026-12-02",
+  "morning": "2026-12-07"
  },
- "missed": [],
+ "missed": [
+  "2026-12-04"
+ ],
  "pending_moc": null,
  "rule_tt": null
 }
