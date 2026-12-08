@@ -37,3 +37,7 @@
 15:48:06 Close batch: TT buy 82 -> one MOC buy 82
 16:17:01 PROBLEM: market-on-close order has no fill
 16:17:01 TT bought 82 @ 643.55 at the close
+
+## 2026-12-08 morning
+09:20:05 morning session 2026-12-08 (market 09:30-16:00)
+09:20:06 PROBLEM: Alpaca holds 0 QQQ but the bot's books say 82. All paused; check by hand.

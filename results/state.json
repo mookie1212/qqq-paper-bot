@@ -1,7 +1,7 @@
 {
  "paused": {
-  "P": "",
-  "TT": ""
+  "P": "position mismatch with the broker",
+  "TT": "position mismatch with the broker"
  },
  "pos": {
   "P": {
@@ -17,7 +17,7 @@
  },
  "done": {
   "afternoon": "2026-12-07",
-  "morning": "2026-12-07"
+  "morning": "2026-12-08"
  },
  "missed": [
   "2026-12-04"
