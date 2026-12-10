@@ -236,7 +236,12 @@ def moc_batch(st, today, hist, close_hhmm):
     cid = None
     if net:
         cid = f"MOC-{today}"
-        send("MOC", "buy" if net > 0 else "sell", abs(net), "cls", cid, px_now)
+        # 2026-12-10: Alpaca PAPER let the real market-on-close order expire unfilled (TT 12-07). The decision above
+        # is still taken at 15:48 like the backtest; the order itself goes out as a plain market order ~40 s before
+        # the close, which fills at about the closing price.
+        if not DRY:
+            sleep_until(at(today, close_hhmm) - pd.Timedelta(seconds=40))
+        send("MOC", "buy" if net > 0 else "sell", abs(net), "day", cid, px_now)
     desc = ", ".join("%s %s %d" % (l["strategy"], l["side"], l["shares"]) for l in legs) or "nothing"
     tail = (" -> one MOC %s %d" % ("buy" if net > 0 else "sell", abs(net))) if net else (" (net 0, no order)" if legs else "")
     log("Close batch: " + desc + tail)
@@ -260,6 +265,13 @@ def settle_moc(st):
                                       side="", qty="", tif="cls", status=o.get("status") if o else "?",
                                       fill_price=px, note="close fill"))
     note = ""
+    if px is None and pm["cid"] and not DRY:
+        # The real order did not fill: never book a position that the broker does not hold.
+        log("PROBLEM: close order has no fill; positions left as they were (check the broker by hand)")
+        notify("PROBLEM: close order has no fill; nothing booked")
+        st["pending_moc"] = None
+        save_state(st)
+        return
     if px is None:
         tb = A.bars(SYMBOL, at(day, "09:30"), at(day, "16:00"), "sip")
         px = float(tb["close"].iloc[-1]) if len(tb) else pm["price_at_decision"]
