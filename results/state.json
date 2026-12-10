@@ -1,18 +1,14 @@
 {
  "paused": {
-  "P": "position mismatch with the broker",
-  "TT": "position mismatch with the broker"
+  "P": "",
+  "TT": ""
  },
  "pos": {
   "P": {
    "shares": 0
   },
   "TT": {
-   "shares": 82,
-   "entry": 643.55,
-   "entry_date": "2026-12-07",
-   "entry_time": "close",
-   "note": "MOC fill missing!"
+   "shares": 0
   }
  },
  "done": {
@@ -26,5 +22,6 @@
  "rule_tt": {
   "entry_date": "2026-12-07",
   "entry": 644.06
- }
+ },
+ "fixed_note": "2026-12-10: TT MOC buy of 12-07 never filled (paper); books reset to flat by hand"
 }
