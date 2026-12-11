@@ -2,3 +2,4 @@ time_et,client_id,strategy,side,qty,tif,status,fill_price,note
 2026-12-07 15:48:06,MOC-2026-12-07,MOC,buy,82,cls,pending_new,,sent
 2026-12-07 16:17:00,MOC-2026-12-07,MOC,,,cls,expired,,close fill
 2026-12-11 11:00:08,P-2026-12-11-1100-buy,P,buy,82,day,filled,640.347073,
+2026-12-11 15:30:07,P-2026-12-11-1530-sell,P,sell,82,day,filled,639.341951,

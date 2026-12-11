@@ -5,27 +5,20 @@
  },
  "pos": {
   "P": {
-   "shares": 82,
-   "entry": 640.347073,
-   "entry_date": "2026-12-11",
-   "entry_time": "11:00",
-   "note": ""
+   "shares": 0
   },
   "TT": {
    "shares": 0
   }
  },
  "done": {
-  "afternoon": "2026-12-10",
+  "afternoon": "2026-12-11",
   "morning": "2026-12-11"
  },
  "missed": [
   "2026-12-04"
  ],
  "pending_moc": null,
- "rule_tt": {
-  "entry_date": "2026-12-07",
-  "entry": 644.06
- },
+ "rule_tt": null,
  "fixed_note": "2026-12-10: TT MOC buy of 12-07 never filled (paper); books reset to flat by hand"
 }
