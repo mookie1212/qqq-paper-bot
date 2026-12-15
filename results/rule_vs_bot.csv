@@ -4,3 +4,4 @@ date,strategy,rule,bot,match,rule_pnl_usd,bot_pnl_usd,diff_usd,note
 2026-12-11,TT,exit 640.39,none,False,-300.94,0.0,300.94,
 2026-12-14,P,10:30->11:00,10:30->11:00,True,-196.8,-214.55,-17.75,
 2026-12-14,TT,buy 631.80,buy 633.01,True,,,,
+2026-12-15,TT,exit 626.37,exit 627.17,True,-445.26,-478.78,-33.52,
