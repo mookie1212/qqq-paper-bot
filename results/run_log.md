@@ -103,3 +103,12 @@
 15:59:23 Close batch: TT buy 82 -> one MOC buy 82
 16:17:00 TT bought 82 @ 633.01 at the close
 16:17:01 Replay P: rules ['10:30->11:00'] (-197$), bot ['10:30->11:00'] (-215$)
+
+## 2026-12-15 morning
+09:20:06 morning session 2026-12-15 (market 09:30-16:00)
+10:00:03 P 10:00: rule flat, holding 0
+10:30:03 P 10:30: rule flat, holding 0
+11:00:03 P 11:00: rule flat, holding 0
+11:30:03 P 11:30: rule flat, holding 0
+12:00:03 P 12:00: rule flat, holding 0
+12:30:03 P 12:30: rule flat, holding 0
