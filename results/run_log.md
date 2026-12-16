@@ -123,3 +123,12 @@
 15:30:03 P 15:30: rule flat, holding 0
 15:59:25 Close batch: TT sell 82 -> one MOC sell 82
 16:17:00 TT closed: 82 @ 633.01 -> 627.17 = -479$
+
+## 2026-12-16 morning
+09:20:06 morning session 2026-12-16 (market 09:30-16:00)
+10:00:03 P 10:00: rule flat, holding 0
+10:30:03 P 10:30: rule flat, holding 0
+11:00:03 P 11:00: rule flat, holding 0
+11:30:03 P 11:30: rule flat, holding 0
+12:00:03 P 12:00: rule flat, holding 0
+12:30:03 P 12:30: rule flat, holding 0
