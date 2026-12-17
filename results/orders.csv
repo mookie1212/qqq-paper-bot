@@ -9,3 +9,4 @@ time_et,client_id,strategy,side,qty,tif,status,fill_price,note
 2026-12-14 16:17:00,MOC-2026-12-14,MOC,,,cls,filled,633.008171,close fill
 2026-12-15 15:59:25,MOC-2026-12-15,MOC,sell,82,day,filled,627.16939,
 2026-12-15 16:17:00,MOC-2026-12-15,MOC,,,cls,filled,627.16939,close fill
+2026-12-17 10:00:16,P-2026-12-17-1000-buy,P,buy,82,day,filled,657.2,
