@@ -163,3 +163,12 @@
 15:59:23 Close batch: P sell 82 -> one MOC sell 82
 16:17:00 P closed: 82 @ 657.20 -> 666.06 = +726$
 16:17:01 Replay P: rules ['10:00->close'] (+822$), bot ['10:00->close'] (+726$)
+
+## 2026-12-18 morning
+09:20:06 morning session 2026-12-18 (market 09:30-16:00)
+10:00:03 P 10:00: rule flat, holding 0
+10:30:03 P 10:30: rule flat, holding 0
+11:00:03 P 11:00: rule flat, holding 0
+11:30:08 P 11:30: rule long -> BUY 82 @ 673.79
+12:00:03 P 12:00: rule long, holding 82
+12:30:03 P 12:30: rule long, holding 82
