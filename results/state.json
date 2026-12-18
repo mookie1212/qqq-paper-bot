@@ -5,18 +5,14 @@
  },
  "pos": {
   "P": {
-   "shares": 82,
-   "entry": 673.79,
-   "entry_date": "2026-12-18",
-   "entry_time": "11:30",
-   "note": ""
+   "shares": 0
   },
   "TT": {
    "shares": 0
   }
  },
  "done": {
-  "afternoon": "2026-12-17",
+  "afternoon": "2026-12-18",
   "morning": "2026-12-18"
  },
  "missed": [

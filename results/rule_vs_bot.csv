@@ -6,3 +6,4 @@ date,strategy,rule,bot,match,rule_pnl_usd,bot_pnl_usd,diff_usd,note
 2026-12-14,TT,buy 631.80,buy 633.01,True,,,,
 2026-12-15,TT,exit 626.37,exit 627.17,True,-445.26,-478.78,-33.52,
 2026-12-17,P,10:00->close,10:00->close,True,821.64,726.25,-95.39,
+2026-12-18,P,11:30->close,11:30->close,True,330.46,296.84,-33.62,
