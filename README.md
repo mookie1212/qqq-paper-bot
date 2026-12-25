@@ -1,3 +1,3 @@
-# NQ paper test (make-believe accounts, no broker, no money)
+# TEST FILES ONLY
 
-The results appear here once the server runs. First session: 2026-12-28.
+Made-up numbers to test the Bot City page with a full year of rows. Not results. The real ones are on the branch `nq-paper`.
