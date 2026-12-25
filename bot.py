@@ -290,9 +290,9 @@ def settle_moc(st):
 
 
 # ------------------------------------------------------------------ nightly: rule vs bot, kill rule, report
-def replay(st, today, hist):
+def replay(st, today, hist, close_hhmm="16:00"):
     """Run the frozen rules on today's full-market (SIP) bars and compare with what the bot did."""
-    tb = today_bars(today, at(today, "16:00"), "sip")
+    tb = today_bars(today, at(today, close_hhmm), "sip")      # half days: 16:00 is still ahead, Alpaca answers 403
     full = S.prepare(pd.concat([hist.drop(columns=["et", "mod"]), tb.drop(columns=["et", "mod"])]))
     X = S.build_matrix(full)
     days = [str(pd.Timestamp(d).date()) for d in X["days"]]
@@ -502,7 +502,7 @@ def session(name):
             settle_moc(st)
     if name == "afternoon":
         price = float(today_bars(today, at(today, close_t), "sip")["close"].iloc[-1])
-        replay(st, today, hist)
+        replay(st, today, hist, close_t)
         kc = kill_check(st, today, price)
         report(st, today, price, kc)
         bt = read_csv("bot_trades.csv")
