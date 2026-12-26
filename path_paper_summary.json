@@ -1,0 +1,80 @@
+{
+ "sessions": 0,
+ "first": "",
+ "last": "",
+ "next_look": 60,
+ "stop_rule_hit": [],
+ "eval_trades": {
+  "trades": 0,
+  "wins": 0,
+  "avg_r": null,
+  "worst_drop_r": 0.0,
+  "limit_r": 17.0
+ },
+ "x_and_p": {
+  "net_usd": 0.0,
+  "worst_drop_usd": 0.0,
+  "limit_usd": 5000.0
+ },
+ "accounts": {
+  "EVAL": {
+   "evals_bought": 0,
+   "passed": 0,
+   "evals_failed": 0,
+   "funded_lost": 0,
+   "payouts": 0,
+   "fees": 0.0,
+   "received": 0.0,
+   "net": 0.0,
+   "after_125_sessions": null,
+   "with_3_ticks_lost": {
+    "passed": 0,
+    "evals_failed": 0,
+    "funded_lost": 0,
+    "payouts": 0,
+    "net": 0.0,
+    "after_125_sessions": null
+   }
+  },
+  "FUND": {
+   "evals_bought": 0,
+   "passed": 0,
+   "evals_failed": 0,
+   "funded_lost": 0,
+   "payouts": 0,
+   "fees": 0.0,
+   "received": 0.0,
+   "net": 0.0,
+   "after_125_sessions": null,
+   "with_3_ticks_lost": {
+    "passed": 0,
+    "evals_failed": 0,
+    "funded_lost": 0,
+    "payouts": 0,
+    "net": 0.0,
+    "after_125_sessions": null
+   }
+  },
+  "PATH": {
+   "evals_bought": 0,
+   "passed": 0,
+   "evals_failed": 0,
+   "funded_lost": 0,
+   "payouts": 0,
+   "fees": 0.0,
+   "received": 0.0,
+   "net": 0.0,
+   "after_125_sessions": null,
+   "with_3_ticks_lost": {
+    "passed": 0,
+    "evals_failed": 0,
+    "funded_lost": 0,
+    "payouts": 0,
+    "net": 0.0,
+    "after_125_sessions": null
+   }
+  }
+ },
+ "data_ends": "2026-12-24 13:14 NY",
+ "updated": "2026-12-26 15:57 UTC"
+}

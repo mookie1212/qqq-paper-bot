@@ -1,0 +1,5 @@
+date,signal,note,overnight_hi,overnight_lo,open_0930,bias,or_high,or_low,signal_bar_close,adx,entry_time,entry_px,stop,target,exit_time,exit_px,exit_reason,risk_pts,net_usd,net_R,P_net_day,code_hash,logged_at
+2026-12-18,long,[backfilled 2026-12-23 NY: logged late by the frozen rules],27644.0,27372.0,27584.75,long,27706.5,27519.25,10:30,28.8,10:30,27776.5,27553.87,28444.39,15:30,28069.25,time,222.63,583.5,1.3105,339.0,BD3F4739E2B2787E,2026-12-23 16:38
+2026-12-21,none,09:30 open in the middle third of the overnight range: no bias [backfilled 2026-12-23 NY: logged late by the frozen rules],28342.25,28186.75,28262.75,,,,,,,,,,,,,,,,0.0,BD3F4739E2B2787E,2026-12-23 16:38
+2026-12-22,none,09:30 open in the middle third of the overnight range: no bias,28084.0,27713.25,27858.5,,,,,,,,,,,,,,,,-133.0,BD3F4739E2B2787E,2026-12-23 16:38
+2026-12-23,none,09:30 open in the middle third of the overnight range: no bias,27875.25,27648.0,27768.25,,,,,,,,,,,,,,,,0.0,BD3F4739E2B2787E,2026-12-24 14:10

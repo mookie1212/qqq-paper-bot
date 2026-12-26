@@ -1,0 +1,7 @@
+date,signal,note,entry_time,entry_px,stop,target,exit_time,exit_px,exit_reason,risk_pts,net_usd,net_R,P_pos_at_entry,P_net_day,A1_outside_band_10,A2_vxn_top_third,A3_size_score,code_hash,logged_at
+2026-12-16,none,"no breakout, no retest, or the retest bar did not close back on the breakout side",,,,,,,,,,,,-502.5,yes,yes,big,B6768AFC4608965F,2026-12-19 06:48
+2026-12-17,none,"no breakout, no retest, or the retest bar did not close back on the breakout side",,,,,,,,,,,,814.5,yes,yes,big,B6768AFC4608965F,2026-12-19 06:48
+2026-12-18,long,[backfilled 2026-12-23 NY: logged late by the frozen rules],09:51,27742.75,27612.875,27807.6875,09:56,27612.875,stop,129.875,-261.75,-1.0077,flat,339.0,no,yes,neutral,B6768AFC4608965F,2026-12-23 16:38
+2026-12-21,none,"no breakout, no retest, or the retest bar did not close back on the breakout side [backfilled 2026-12-23 NY: logged late by the frozen rules]",,,,,,,,,,,,0.0,no,no,small,B6768AFC4608965F,2026-12-23 16:38
+2026-12-22,none,"no breakout, no retest, or the retest bar did not close back on the breakout side",,,,,,,,,,,,-133.0,no,no,small,B6768AFC4608965F,2026-12-23 16:38
+2026-12-23,none,"no breakout, no retest, or the retest bar did not close back on the breakout side",,,,,,,,,,,,0.0,no,no,small,B6768AFC4608965F,2026-12-24 14:10

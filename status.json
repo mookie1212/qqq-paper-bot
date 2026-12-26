@@ -1,0 +1,16 @@
+{
+ "last_check": "2026-12-26T15:57:47Z",
+ "last_check_kst": "2026-12-27 00:57",
+ "newest_finished_session": "2026-12-23",
+ "last_logged": {
+  "PATH": "",
+  "NY": "2026-12-23",
+  "ORB": "2026-12-23",
+  "STRETCH3": "",
+  "K1K2": ""
+ },
+ "ok": true,
+ "problems": [],
+ "waiting": "",
+ "where": "Oracle server"
+}
