@@ -3,3 +3,5 @@ date,signal,note,overnight_hi,overnight_lo,open_0930,bias,or_high,or_low,signal_
 2026-12-21,none,09:30 open in the middle third of the overnight range: no bias [backfilled 2026-12-23 NY: logged late by the frozen rules],28342.25,28186.75,28262.75,,,,,,,,,,,,,,,,0.0,BD3F4739E2B2787E,2026-12-23 16:38
 2026-12-22,none,09:30 open in the middle third of the overnight range: no bias,28084.0,27713.25,27858.5,,,,,,,,,,,,,,,,-133.0,BD3F4739E2B2787E,2026-12-23 16:38
 2026-12-23,none,09:30 open in the middle third of the overnight range: no bias,27875.25,27648.0,27768.25,,,,,,,,,,,,,,,,0.0,BD3F4739E2B2787E,2026-12-24 14:10
+2026-12-24,none,"session not valid for the rule (half day, missing bars or contract change): no trade",,,,,,,,,,,,,,,,,,,n/a,BD3F4739E2B2787E,2026-12-29 00:15
+2026-12-28,none,no 15-min close beyond the 09:30 opening range in the bias direction with ADX(14) > 20 (bars closing 10:00..15:15),28112.25,27861.0,28085.25,long,,,,,,,,,,,,,,,0.0,BD3F4739E2B2787E,2026-12-29 00:15
