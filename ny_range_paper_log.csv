@@ -7,3 +7,4 @@ date,signal,note,entry_time,entry_px,stop,target,exit_time,exit_px,exit_reason,r
 2026-12-23,none,"no breakout, no retest, or the retest bar did not close back on the breakout side",,,,,,,,,,,,0.0,no,no,small,B6768AFC4608965F,2026-12-24 14:10
 2026-12-24,none,"session not valid for the rule (half day, missing bars or contract change): no trade",,,,,,,,,,,,n/a,n/a,n/a,n/a,B6768AFC4608965F,2026-12-29 00:15
 2026-12-28,none,"no breakout, no retest, or the retest bar did not close back on the breakout side",,,,,,,,,,,,0.0,no,no,small,B6768AFC4608965F,2026-12-29 00:15
+2026-12-29,short,,12:13,28087.5,28149.875,28056.3125,13:02,28056.3125,target,62.375,60.38,0.484,flat,0.0,no,no,small,B6768AFC4608965F,2026-12-30 00:15
