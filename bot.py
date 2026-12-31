@@ -356,15 +356,21 @@ def kill_check(st, today, price):
     for strat, key in [("P", "P_long"), ("TT", "TT")]:
         pnl = bt[bt["strategy"] == strat]["pnl_usd"].to_numpy(float) if len(bt) else np.array([])
         dd = max_dd(pnl)
-        limit = lim["kill_multiple"] * lim[key]["worst_dd_frac"] * SHARES * price
+        frac = lim[key].get("stop_frac", lim["kill_multiple"] * lim[key]["worst_dd_frac"])
+        limit = frac * SHARES * price
+        warn = lim[key].get("warn_frac", frac) * SHARES * price
         recent = rv[rv["strategy"] == strat].tail(20) if len(rv) else pd.DataFrame()
         bad = int((~recent["match"].astype(bool)).sum()) if len(recent) else 0
         out[strat] = dict(dd=dd, limit=limit, mismatches_last20=bad)
         reason = ""
         if dd > limit:
-            reason = f"drawdown {dd:,.0f}$ > kill limit {limit:,.0f}$ (2x worst tested)"
+            reason = f"drawdown {dd:,.0f}$ > kill limit {limit:,.0f}$ (worse than 99% of normal years)"
         elif bad > 3 and strat == "P":
             reason = f"{bad} of the last 20 rule-vs-bot rows don't match (data or bug)"
+        if warn < dd <= limit and strat not in st.setdefault("dd_warned", {}):
+            st["dd_warned"][strat] = str(today)
+            log(f"DRAWDOWN WARNING: {strat} down {dd:,.0f}$ (warning {warn:,.0f}$, kill {limit:,.0f}$): look at it by hand")
+            notify(f"DRAWDOWN WARNING: {strat} down {dd:,.0f}$ (warning {warn:,.0f}$, kill {limit:,.0f}$)")
         if reason and not st["paused"][strat]:
             st["paused"][strat] = f"{today}: {reason}"
             log(f"KILL RULE: {strat} paused: {reason}")
