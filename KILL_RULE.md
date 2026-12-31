@@ -4,11 +4,13 @@ Fixed in advance so a losing stretch can't talk us into changing rules mid-way. 
 itself every evening (`bot.py kill_check`, limits in `kill_limits.json`). Paper only: fake money.
 
 ## What gets paused, and when
-1. **Drawdown.** If a strategy's closed paper trades fall more than **2x its worst training drawdown** below
-   their best point, that strategy pauses. Worst training drawdown, as a share of the position's value
-   (`verify_bot.py`, training 2015-01 to 2025-10 only):
-   - P long-only: 5.15% -> kill at **10.3%** of position value (82 QQQ ≈ $49k at $600 -> about **$5,100**)
-   - TT: 5.72% -> kill at **11.4%** (about **$5,600** at the same price)
+1. **Drawdown (tightened 2026-12-30, Mookwan's yes).** If a strategy's closed paper trades fall too far below their best
+   point, it pauses. The lines come from its own training trades, reshuffled into 20,000 made-up years
+   (`backtester/kill_lines.py`, plan `research/kill_lines_plan.md`). As a share of the position's value:
+   - P long-only: warning at 5.3%, **stop at 7.8%** (82 QQQ at $600: about $2,600 and **$3,800**; was 10.3%, $5,100)
+   - TT: warning at 4.6%, **stop at 6.8%** (about $2,200 and **$3,300**; was 11.4%, $5,600)
+   A healthy bot gets past the stop in about 1 year in 100. The warning only sends a message.
+   The lines were set from training data, without looking at the paper results.
    The bot recomputes the dollar limit every evening with the current QQQ price.
 2. **Bot doesn't do what the rules say.** Every evening the bot reruns the frozen rules on full-market (SIP) data and
    compares that with what it actually did (`results/rule_vs_bot.csv`). For P, more than 3 mismatching days among
