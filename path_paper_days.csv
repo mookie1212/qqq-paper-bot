@@ -1,3 +1,4 @@
 date,valid,note,avg_range,e_who,e_side,e_in,e_entry,e_stop,e_target,e_out,e_exit,e_how,e_risk_pts,e_pts,x_side,x_in,x_entry,x_stop,x_target,x_out,x_exit,x_how,x_pts,x_low_pts,p_n,p_trades,p_pts,p_low_pts,code_hash,logged_at
 2026-12-28,1,,741.033333,,,,,,,,,,,,,,,,,,,,,,0,,0.0,0.0,B7AD150F41114A5A,2026-12-29 05:15 UTC
 2026-12-29,1,,707.95,,,,,,,,,,,,-1,13:45,28000.75,28213.14,27363.6,15:30,28017.0,time,-16.25,-42.0,0,,0.0,0.0,B7AD150F41114A5A,2026-12-30 05:15 UTC
+2026-12-30,1,,678.15,,,,,,,,,,,,-1,10:45,27908.5,28111.94,27298.16,15:30,27767.5,time,141.0,-80.5,1,short 14:00 27740.00 -> 15:30 27767.50,-27.5,-40.25,B7AD150F41114A5A,2026-12-31 05:15 UTC
