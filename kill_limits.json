@@ -1,16 +1,20 @@
 {
- "note": "Worst training drawdown of closed trades, as a fraction of the position's value. Kill = 2x this.",
+ "note": "Fractions of the position's value. Since 2026-12-30: stop_frac = worst drop beaten by 1 in 100 reshuffled training years, warn_frac = 1 in 10 (research/kill_lines_plan.md). Without stop_frac the old line applies: kill_multiple x worst_dd_frac.",
  "P_long": {
   "trades": 1174,
   "worst_dd_frac": 0.05154,
   "avg_ret": 0.00053,
-  "sd_ret": 0.005692
+  "sd_ret": 0.005692,
+  "warn_frac": 0.0535,
+  "stop_frac": 0.078
  },
  "TT": {
   "trades": 205,
   "worst_dd_frac": 0.05724,
   "avg_ret": 0.002953,
-  "sd_ret": 0.012582
+  "sd_ret": 0.012582,
+  "warn_frac": 0.0457,
+  "stop_frac": 0.0678
  },
  "kill_multiple": 2.0,
  "data": "training 2015-01 to 2025-10 only"
