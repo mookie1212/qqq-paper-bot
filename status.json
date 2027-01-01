@@ -1,13 +1,13 @@
 {
- "last_check": "2026-12-31T05:15:33Z",
- "last_check_kst": "2026-12-31 14:15",
- "newest_finished_session": "2026-12-30",
+ "last_check": "2027-01-01T05:15:40Z",
+ "last_check_kst": "2027-01-01 14:15",
+ "newest_finished_session": "2026-12-31",
  "last_logged": {
-  "PATH": "2026-12-30",
-  "NY": "2026-12-30",
-  "ORB": "2026-12-30",
-  "STRETCH3": "2026-12-30",
-  "K1K2": "2026-12-30"
+  "PATH": "2026-12-31",
+  "NY": "2026-12-31",
+  "ORB": "2026-12-31",
+  "STRETCH3": "2026-12-31",
+  "K1K2": "2026-12-31"
  },
  "ok": true,
  "problems": [],

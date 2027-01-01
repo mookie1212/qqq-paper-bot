@@ -1,8 +1,8 @@
 # NQ paper test (make-believe accounts, no broker, no money)
 
-Last check: 2026-12-31 14:15 Korean time. Newest finished session: 2026-12-30. All fine.
+Last check: 2027-01-01 14:15 Korean time. Newest finished session: 2026-12-31. All fine.
 
-Sessions so far: 3. Next look: after 60 sessions. Stop rule: nothing hit.
+Sessions so far: 4. Next look: after 60 sessions. Stop rule: nothing hit.
 
 | Account | Evals bought | Passed | Failed | Funded lost | Payouts | Net after fees | Net if 3 ticks are lost per fill |
 |---|---|---|---|---|---|---|---|
