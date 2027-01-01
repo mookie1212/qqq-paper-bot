@@ -337,3 +337,6 @@
 15:00:03 P 15:00: rule short (not traded), holding 0
 15:30:03 P 15:30: rule flat, holding 0
 15:48:05 Close batch: nothing
+
+## 2027-01-01 morning
+09:20:06 2027-01-01: market closed. Nothing to do.
